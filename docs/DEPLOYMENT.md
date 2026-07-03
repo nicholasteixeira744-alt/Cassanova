@@ -148,6 +148,34 @@ MAINTENANCE_MODE=false
 
 ## Frontend Deployment
 
+### Current Vercel Demo Deployment
+
+The current public demo is deployed from the `frontend` directory to Vercel:
+
+- Production URL: `https://cassanova-vert.vercel.app`
+- Vercel project: `cassanova`
+- Vercel account scope: `nicholasteixeira744-1079s-projects`
+- Demo login: `demo@cassanova.local` / `Demo1234!`
+
+The public demo uses `NEXT_PUBLIC_DEMO_MODE=true` so the frontend can run a full browser demo without a public MongoDB/Stripe backend. This mode includes seeded games, promotions, login, favorites, wallet actions, demo deposits, withdrawals, KYC upload state, 2FA UI state, and real-mode play backed by browser storage.
+
+Commands used for the current Vercel deployment:
+
+```powershell
+$nodeDir = "C:\Users\Iluminar\Documents\gambling\.tools\node-v22.23.1-win-x64"
+$vercel = "C:\Users\Iluminar\AppData\Local\npm-cache\_npx\67eb4586ca667318\node_modules\.bin\vercel.cmd"
+$env:PATH = "$nodeDir;$env:PATH"
+$env:NO_UPDATE_NOTIFIER = "1"
+$env:VERCEL_TELEMETRY_DISABLED = "1"
+$env:NODE_TLS_REJECT_UNAUTHORIZED = "0"
+
+& $vercel login
+& $vercel link --yes --project cassanova
+& $vercel deploy --prod --yes --build-env NEXT_PUBLIC_DEMO_MODE=true --env NEXT_PUBLIC_DEMO_MODE=true --logs
+```
+
+GitHub connection note: `vercel git connect https://github.com/nicholasteixeira744-alt/Cassanova.git` was attempted, but Vercel returned that the account needs a GitHub Login Connection first. Add the GitHub connection in the Vercel account settings, then rerun the command from `frontend`.
+
 ### Option 1: Vercel (Recommended)
 
 Vercel is optimized for Next.js applications.

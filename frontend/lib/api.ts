@@ -1,6 +1,8 @@
 import type { DepositResponse } from '@/types';
+import { demoApi } from './demo-api';
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api';
+const DEMO_MODE = process.env.NEXT_PUBLIC_DEMO_MODE === 'true';
 
 const buildQueryString = (params?: Record<string, string | boolean | undefined>) => {
   if (!params) return '';
@@ -15,7 +17,7 @@ const buildQueryString = (params?: Record<string, string | boolean | undefined>)
   ).toString();
 };
 
-export const api = {
+const realApi = {
   // Auth endpoints
   auth: {
     register: async (userData: {
@@ -249,3 +251,5 @@ export const api = {
     },
   },
 };
+
+export const api = DEMO_MODE ? demoApi : realApi;
